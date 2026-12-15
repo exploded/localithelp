@@ -25,8 +25,12 @@ never double-send. See "Scheduled reminders" in the README.
    from the in-app scheduler (no cron); put-only IAM user via
    `scripts/s3-backup-setup.sh`; 90-day lifecycle; restore steps in README.
    Needs `BACKUP_*` in the server `.env` to switch on.
-3. [ ] **Public reviews + AggregateRating** — `reviews` table, admin CRUD, display
-   on home/service/area pages, `Review`/`AggregateRating` JSON-LD for star snippets.
+3. ✅ **Public reviews** — Google reviews kept by hand in `cmd/server/reviews.go`;
+   rating badge (home hero, /book, service + area asides), quote wall on home,
+   a matching quote per service page, line in llms.txt. No table/admin CRUD (too
+   few, too rarely changing) and deliberately no `AggregateRating` JSON-LD
+   (self-serving LocalBusiness reviews get no star snippets; copying Google's
+   reviews into markup breaks its policy).
 4. [ ] **/healthz + uptime monitor** — trivial route (DB ping), UptimeRobot notes
    in README.
 5. [ ] **Dated posts + RSS + IndexNow ping** — embedded Markdown posts, `/posts`,

@@ -65,6 +65,7 @@
                     fixed at your place around Donvale, usually same or next day.
                     No fix, no fee. And when you need something built, I do software too.
                 </p>
+                <div class="hero-rating">{{template "review-badge"}}</div>
                 <div class="hero-actions">
                     <a href="/book" class="btn btn--primary">Book a visit</a>
                     {{if .Site.Phone}}<a href="{{.Site.PhoneHref}}" class="btn btn--ghost">Call {{.Site.Phone}}</a>{{end}}
@@ -141,6 +142,21 @@
             </div>
         </div>
     </section>
+
+    <!-- Reviews -->
+    {{with reviews}}{{if .Home}}
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-label reveal">Reviews</div>
+            <h2 class="section-title reveal">Don't take my word for it.</h2>
+            <p class="section-intro reveal">Every review on my Google Business Profile so far is five stars. A few of them, word for word:</p>
+            <div class="review-wall">
+                {{range .Home}}<div class="reveal">{{template "review-quote" .}}</div>{{end}}
+            </div>
+            {{if .URL}}<p class="review-more reveal"><a href="{{.URL}}" rel="noopener">Read all {{.Count}} reviews on Google &#8594;</a></p>{{end}}
+        </div>
+    </section>
+    {{end}}{{end}}
 
     <!-- Fix it yourself -->
     <section class="diy-section">

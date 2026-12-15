@@ -1726,6 +1726,65 @@ a.service-card {
 }
 .guarantee-badge p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
 
+/* ── Reviews ── */
+.review-stars { color: #d97706; letter-spacing: 0.1em; line-height: 1; } /* decorative; the text carries the rating */
+.review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+.review-badge strong { color: var(--text-primary); }
+a.review-badge:hover { border-color: var(--border-brand); color: var(--text-primary); }
+.review-badge .review-stars { font-size: 1rem; }
+.hero-rating { margin: -1rem 0 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+.page-header-rating { margin-top: 1.25rem; }
+.service-aside .review-badge { align-self: flex-start; }
+
+.reviews-section { background: var(--bg-deep); border-top: 1px solid var(--border); }
+.review-wall {
+    columns: 3 280px;
+    column-gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+.review-wall > div { break-inside: avoid; margin-bottom: 1.5rem; }
+.review-quote {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.review-quote .review-stars { font-size: 0.95rem; margin-bottom: 0.75rem; }
+.review-quote blockquote { margin: 0; }
+.review-quote blockquote p {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin: 0;
+}
+.review-quote figcaption {
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.review-quote figcaption span { color: var(--text-muted); }
+.review-more { margin-top: 0.5rem; }
+.review-more a { color: var(--brand); font-weight: 500; }
+/* A single quote inside a service page's body copy. */
+.service-body .review-quote { margin: 2rem 0 0.5rem; border-left: 3px solid var(--accent); }
+.service-body .review-quote blockquote p { color: var(--text-primary); font-size: 1.2rem; line-height: 1.5; margin: 0; }
+
 /* ── Service areas ── */
 .areas-section { background: var(--bg-deep); border-top: 1px solid var(--border); }
 .area-list {

@@ -31,6 +31,12 @@ func llmsTxt() string {
 		b.WriteString(" or " + site.Phone)
 	}
 	b.WriteString(". Hours " + strings.Join(site.HoursLD, "; ") + ".\n\n")
+	if line := reviewLine(); line != "" {
+		if site.ProfileURL != "" {
+			line += " (" + site.ProfileURL + ")"
+		}
+		b.WriteString(line + ".\n\n")
+	}
 
 	b.WriteString("## Pricing\n\n")
 	fmt.Fprintf(&b, "- Flat visit fee: $%d — includes travel anywhere in the service area\n", site.OnsiteFee)

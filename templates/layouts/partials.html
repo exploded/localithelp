@@ -89,6 +89,24 @@
 </div>
 {{end}}
 
+{{/* review-badge: no data — "★★★★★ 5.0 from 9 Google reviews", linked to the
+     Business Profile so anyone can check them. Reviews live in reviews.go. */}}
+{{define "review-badge"}}{{with reviews}}{{if .Count}}
+{{if .URL}}<a href="{{.URL}}" class="review-badge" rel="noopener">{{else}}<span class="review-badge">{{end}}
+    <span class="review-stars" aria-hidden="true">{{.Stars}}</span>
+    <span><strong>{{.Rating}}</strong> from {{.Count}} Google review{{if ne .Count 1}}s{{end}}</span>
+{{if .URL}}</a>{{else}}</span>{{end}}
+{{end}}{{end}}{{end}}
+
+{{/* review-quote: takes a *Review */}}
+{{define "review-quote"}}
+<figure class="review-quote">
+    <div class="review-stars" aria-hidden="true">{{range seq .Stars}}★{{end}}</div>
+    <blockquote><p>{{.Text}}</p></blockquote>
+    <figcaption>{{.Name}} <span>&middot; Google review</span></figcaption>
+</figure>
+{{end}}
+
 {{/* book-cta: takes .Site */}}
 {{define "book-cta"}}
 <div class="book-cta reveal">

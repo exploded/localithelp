@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -248,6 +249,8 @@ func loadTemplates(dir string) (map[string]*template.Template, error) {
 		"crumbs":     crumbs,
 		"stripTags":  stripTags,
 		"asset":      asset,
+		"reviews":    reviewSummary,
+		"reviewFor":  reviewFor,
 	}
 	base := template.New("").Funcs(funcMap)
 	base = template.Must(base.ParseGlob(filepath.Join(dir, "layouts", "*.html")))
@@ -859,6 +862,7 @@ type siteConfig struct {
 	HoursLD     []string     // same hours as schema.org openingHours strings
 	IndexNowKey string       // IndexNow API key; empty disables the /{key}.txt route
 	ReviewURL   string       // Google review link; empty hides every review feature
+	ProfileURL  string       // public Business Profile, where the rating badge links (see reviews.go)
 	BankName    string       // bank transfer details on invoices (BSB empty = hidden)
 	BankBSB     string
 	BankAcct    string
@@ -904,6 +908,7 @@ func initSiteConfig(port string) {
 		HoursLD:     hoursSchema(),
 		IndexNowKey: strings.TrimSpace(os.Getenv("INDEXNOW_KEY")),
 		ReviewURL:   httpsURL(os.Getenv("REVIEW_URL")),
+		ProfileURL:  httpsURL(envOr("GOOGLE_PROFILE_URL", defaultProfileURL)),
 		BankName:    envOr("BANK_ACCOUNT_NAME", "James McHugh"),
 		BankBSB:     strings.TrimSpace(os.Getenv("BANK_BSB")),
 		BankAcct:    strings.TrimSpace(os.Getenv("BANK_ACCOUNT_NO")),
@@ -916,6 +921,9 @@ func initSiteConfig(port string) {
 		SameAs:        splitList(os.Getenv("SAME_AS")),
 	}
 	site.PhoneHref = template.URL(telHref(site.Phone))
+	if site.ProfileURL != "" && !slices.Contains(site.SameAs, site.ProfileURL) {
+		site.SameAs = append(site.SameAs, site.ProfileURL)
+	}
 	applySeniorsNote(site.SeniorsPct)
 
 	// A conversion label is meaningless without the Ads ID it hangs off.
