@@ -29,7 +29,7 @@
           "knowsAbout": ["Computer repair", "Wi-Fi and home networking", "Email and Outlook", "Printers", "Scam and virus removal", "New computer setup", "Data recovery", "Software development", "Shopify"],
           "paymentAccepted": "Visa, Mastercard, Amex, PayID, Apple Pay, Google Pay",
           "openingHours": [{{range $i, $h := .Site.HoursLD}}{{if $i}}, {{end}}"{{$h}}"{{end}}],
-          "founder": {"@type": "Person", "name": "James McHugh"},
+          "founder": {"@type": "Person", "name": "James McHugh", "memberOf": {"@type": "Organization", "name": "Australian Computer Society", "url": "https://www.acs.org.au/"}},
           "potentialAction": {
             "@type": "ReserveAction",
             "target": {
@@ -230,6 +230,14 @@
                     <div class="contact-detail-item">
                         <div class="contact-detail-label">ABN</div>
                         <div class="contact-detail-value">14 723 053 435</div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-label">Membership</div>
+                        <div class="contact-detail-value">Associate member, <a href="https://www.acs.org.au/" target="_blank" rel="noopener">Australian Computer Society</a> (ACS)</div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-label">Insurance</div>
+                        <div class="contact-detail-value">Public liability and professional indemnity insurance</div>
                     </div>
                     <div class="contact-detail-item">
                         <div class="contact-detail-label">Based in</div>
