@@ -151,4 +151,10 @@ func TestProfileURLInSameAs(t *testing.T) {
 	if len(site.SameAs) != 1 {
 		t.Errorf("profile listed twice: %v", site.SameAs)
 	}
+
+	t.Setenv("SAME_AS", "")
+	initSiteConfig("8080")
+	if len(site.SameAs) != 2 || site.SameAs[0] != defaultSameAs {
+		t.Errorf("unset SAME_AS should fall back to the default: %v", site.SameAs)
+	}
 }

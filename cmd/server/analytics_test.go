@@ -81,13 +81,13 @@ func TestSameAsJSONLD(t *testing.T) {
 	}{services, featuredService()}
 
 	site = testSite()
-	if out := renderPage(t, "home", home, false); strings.Contains(out, `"sameAs"`) {
+	if out := renderPage(t, "home", home, false); strings.Contains(out, `"sameAs": [`) {
 		t.Error("empty SameAs should emit no sameAs key")
 	}
 
 	site.SameAs = []string{"https://maps.example/place/one", "https://profile.example/two"}
 	out := renderPage(t, "home", home, false)
-	if !strings.Contains(out, `"sameAs"`) {
+	if !strings.Contains(out, `"sameAs": [`) {
 		t.Fatal("sameAs key missing")
 	}
 	for _, want := range []string{"maps.example", "profile.example"} {

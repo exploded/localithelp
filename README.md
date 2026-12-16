@@ -66,7 +66,7 @@ go run ./cmd/server          # http://localhost:8080
 | `GOOGLE_ADS_QUOTE_LABEL` | – | Ads conversion label fired on the quote "check your email" page |
 | `GOOGLE_ADS_CALL_LABEL` | – | Ads conversion label fired when a `tel:` link is clicked |
 | `GOOGLE_PROFILE_URL` | built-in Maps link | public Business Profile the review badge links to (also added to `sameAs`); the reviews themselves live in `cmd/server/reviews.go` |
-| `SAME_AS` | – | comma-separated profile URLs (Google Business Profile, …) for the home-page JSON-LD `sameAs` |
+| `SAME_AS` | LinkedIn company page | comma-separated profile URLs for the home-page JSON-LD `sameAs`; the Google Business Profile is always added |
 
 ### Google tag (Analytics + Ads)
 

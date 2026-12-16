@@ -21,6 +21,11 @@ import (
 // JSON-LD sameAs, which is how Google ties the site to the profile.
 const defaultProfileURL = "https://maps.app.goo.gl/sSPvaR5jon2ty3sn7"
 
+// defaultSameAs is the business's other profiles, used when SAME_AS is unset.
+// The owner's personal LinkedIn goes on the founder in the home-page JSON-LD,
+// not here: sameAs on the LocalBusiness must name the business itself.
+const defaultSameAs = "https://www.linkedin.com/company/localithelp"
+
 // Review is one Google review. Name is shortened to first name + initial.
 type Review struct {
 	Name     string

@@ -918,7 +918,7 @@ func initSiteConfig(port string) {
 		AdsBookLabel:  tagToken(os.Getenv("GOOGLE_ADS_BOOKING_LABEL")),
 		AdsQuoteLabel: tagToken(os.Getenv("GOOGLE_ADS_QUOTE_LABEL")),
 		AdsCallLabel:  tagToken(os.Getenv("GOOGLE_ADS_CALL_LABEL")),
-		SameAs:        splitList(os.Getenv("SAME_AS")),
+		SameAs:        splitList(envOr("SAME_AS", defaultSameAs)),
 	}
 	site.PhoneHref = template.URL(telHref(site.Phone))
 	if site.ProfileURL != "" && !slices.Contains(site.SameAs, site.ProfileURL) {

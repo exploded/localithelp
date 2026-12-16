@@ -50,7 +50,8 @@ BANK_ACCOUNT_NO=
 
 # Google tag. Nothing loads until an ID is set. Conversion labels come from the
 # conversion actions you create in Google Ads; SAME_AS is a comma-separated list
-# of profile URLs (Google Business Profile, ...) for the home-page JSON-LD.
+# of profile URLs for the home-page JSON-LD (empty = the LinkedIn company page;
+# the Google Business Profile is always added).
 GA4_ID=
 GOOGLE_ADS_ID=
 GOOGLE_ADS_BOOKING_LABEL=
