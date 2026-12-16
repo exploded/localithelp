@@ -67,6 +67,7 @@ func main() {
 	must(writePNG(filepath.Join(out, "og.png"), ogImage()))
 	must(writePNG(filepath.Join(out, "square.png"), squareImage()))
 	must(writePNG(filepath.Join(out, "cover.png"), coverImage()))
+	must(writePNG(filepath.Join(out, "linkedin-banner.png"), linkedInBanner()))
 	for _, sz := range []int{32, 180, 192, 512, 1024} {
 		name := fmt.Sprintf("icon-%d.png", sz)
 		if sz == 180 {
@@ -373,6 +374,49 @@ func coverImage() *image.RGBA {
 func squareImage() *image.RGBA {
 	img := image.NewRGBA(image.Rect(0, 0, 1200, 1200))
 	brandPlate(img, 1.55, 1000, 880)
+	return img
+}
+
+// linkedInBanner is the 1128×191 cover for the LinkedIn Company Page, on the
+// same navy field as the Google cover. No mark: the page logo already overlaps
+// the banner's bottom-left corner. The copy is centred, since phones crop both
+// sides, and held inside safeW, which also keeps it clear of that logo.
+func linkedInBanner() *image.RGBA {
+	const W, H, safeW = 1128, 191, 640
+	img := image.NewRGBA(image.Rect(0, 0, W, H))
+	gradient(img, navyTop, navyBot)
+	softGlow(img, W*0.92, H*0.05, W*0.40, brandLt, 0.30)
+	softGlow(img, W*0.05, H*1.10, W*0.30, accentLt, 0.10)
+
+	sub := face(gobold.TTF, 34)
+	kicker := face(gomono.TTF, 17)
+	small := face(goregular.TTF, 19)
+	cx := W / 2
+
+	// Strapline with the wordmark's amber full stop.
+	line, stop := "Friendly computer help, at your place", "."
+	w := textWidth(sub, line) + textWidth(sub, stop)
+	mustFit(w, safeW, "banner strapline")
+	end := text(img, sub, line, cx-w/2, 66, white)
+	text(img, sub, stop, end, 66, accentLt)
+
+	textC(img, kicker, "DONVALE  ·  MELBOURNE'S EAST  ·  LOCALITHELP.COM.AU", cx, 102, faintOn)
+
+	chips := []string{"No fix, no fee", "Same or next day", "14-day guarantee"}
+	gap, padX, chipTop, chipH := 12, 15, 122, 38
+	total := gap * (len(chips) - 1)
+	for _, c := range chips {
+		total += textWidth(small, c) + padX*2
+	}
+	mustFit(total, safeW, "banner chip row")
+	x := cx - total/2
+	for _, c := range chips {
+		bw := textWidth(small, c) + padX*2
+		box := image.Rect(x, chipTop, x+bw, chipTop+chipH)
+		chipOutline(img, box, 19)
+		text(img, small, c, x+padX, box.Max.Y-12, dimOnDk)
+		x += bw + gap
+	}
 	return img
 }
 
