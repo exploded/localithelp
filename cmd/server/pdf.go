@@ -46,7 +46,7 @@ func invoicePDF(v *invoiceView) ([]byte, error) {
 	pdf.CellFormat(100, 7, "LOCAL IT HELP", "", 1, "L", false, 0, "")
 	pdf.SetFont("Helvetica", "", 9)
 	pdf.SetTextColor(90, 90, 90)
-	pdf.CellFormat(100, 4.5, "James McHugh - local computer help, Donvale VIC", "", 1, "L", false, 0, "")
+	pdf.CellFormat(100, 4.5, "James McHugh MACS - local computer help, Donvale VIC", "", 1, "L", false, 0, "")
 	if site.ABN != "" {
 		pdf.CellFormat(100, 4.5, "ABN "+site.ABN, "", 1, "L", false, 0, "")
 	}

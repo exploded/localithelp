@@ -24,7 +24,7 @@ func llmsTxt() string {
 	hourTotal := site.OnsiteFee + 4*site.BlockRate
 
 	b.WriteString("# Local IT Help\n\n")
-	b.WriteString("> On-site computer help and software development around Donvale VIC 3111 (Melbourne's east), by James McHugh.\n")
+	b.WriteString("> On-site computer help and software development around Donvale VIC 3111 (Melbourne's east), by James McHugh, a Member of the Australian Computer Society (MACS).\n")
 	b.WriteString("> No fix, no fee. Same or next day where possible. ABN " + site.ABN + ". All prices in AUD; no GST is charged.\n\n")
 	b.WriteString("Contact: " + site.Email)
 	if site.Phone != "" {
