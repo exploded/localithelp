@@ -37,6 +37,8 @@ type Review struct {
 }
 
 var reviews = []Review{
+	{Name: "David D.", Stars: 5, Services: []string{"scam-virus-security", "small-business-it"},
+		Text: "James helped me to replace a faulty hard disk and remove a virus infection to get my factory working again. I was very happy with the service and he was very quick, and skilled and responsible."},
 	{Name: "Karen C.", Stars: 5, Home: true, Services: []string{"computer-repairs"},
 		Text: "James is very helpful and friendly. He was quick to come to my home to fix my laptop and sort out a couple of other issues I was having. Very reasonably priced. All done in about 15 minutes. I highly recommend Local IT Help."},
 	{Name: "William F.", Stars: 5, Home: true, Services: []string{"one-on-one-help"},
