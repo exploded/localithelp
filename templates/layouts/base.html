@@ -33,7 +33,14 @@
     <link rel="stylesheet" href="{{asset "css/styles.css"}}">
     {{/* htmx is admin-only: the public pages are static server-rendered content
          and must not pay for it. */}}
-    {{if .IsAdmin}}<script src="{{asset "js/htmx.min.js"}}" defer></script>{{end}}
+    {{if .IsAdmin}}
+    {{/* history "reload" makes Back load the page. By default htmx swaps in a
+         new body instead, which runs its scripts again and skips whatever they
+         set up at page load. There's no noSwap on purpose: the handlers send
+         422 and 500 with the card and its message, meant to be swapped in. */}}
+    <meta name="htmx-config" content='{"history": "reload"}'>
+    <script src="{{asset "js/htmx.min.js"}}" defer></script>
+    {{end}}
     {{block "head" .}}{{end}}
 </head>
 {{/* htmx 4 needs :inherited or the CSRF header never reaches the elements

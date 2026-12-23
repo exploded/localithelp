@@ -148,6 +148,11 @@ func TestBookingStatusHTMX(t *testing.T) {
 	if !strings.Contains(page, "js/htmx.min.js") {
 		t.Error("admin page does not load htmx")
 	}
+	// Without it, htmx answers Back by swapping in a new body and the page's
+	// scripts run a second time.
+	if !strings.Contains(page, `"history": "reload"`) {
+		t.Error(`the htmx config doesn't set "history": "reload"`)
+	}
 	if !strings.Contains(page, `id="booking-badge"`) {
 		t.Error("admin page is missing the badge target the hx-partial swaps into")
 	}
@@ -189,6 +194,17 @@ func TestBookingStatusHTMX(t *testing.T) {
 	}
 	if b, _ := db.GetBooking(id); b.AdminNotes != "Replaced the SSD." {
 		t.Errorf("notes not stored: %q", b.AdminNotes)
+	}
+
+	// Signed out mid-edit: the message goes to the flash area, so the card and
+	// the notes typed into it stay on the page.
+	req = httptest.NewRequest("POST", "/admin/bookings/"+itoa(id)+"/notes", strings.NewReader("notes=x"))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("HX-Request", "true")
+	rr = httptest.NewRecorder()
+	mux.ServeHTTP(rr, req)
+	if rr.Code != http.StatusUnauthorized || rr.Header().Get("HX-Retarget") != "#admin-flash" {
+		t.Errorf("signed-out htmx post: got %d, HX-Retarget %q", rr.Code, rr.Header().Get("HX-Retarget"))
 	}
 
 	// An empty problem is rejected: 422, the card comes back, nothing stored.

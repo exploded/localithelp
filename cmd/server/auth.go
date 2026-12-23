@@ -3,6 +3,7 @@ package main
 import (
 	"crypto/subtle"
 	"fmt"
+	"html"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -27,11 +28,11 @@ func requireAdmin(h http.HandlerFunc) http.HandlerFunc {
 				http.Redirect(w, r, "/auth/google?redirect="+url.QueryEscape(r.URL.RequestURI()), http.StatusSeeOther)
 				return
 			}
-			http.Error(w, "sign in required", http.StatusUnauthorized)
+			refuse(w, r, "sign in required", http.StatusUnauthorized)
 			return
 		}
 		if !isAdmin(sess.User) {
-			http.Error(w, "forbidden", http.StatusForbidden)
+			refuse(w, r, "forbidden", http.StatusForbidden)
 			return
 		}
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -45,12 +46,27 @@ func requireAdmin(h http.HandlerFunc) http.HandlerFunc {
 				}
 			}
 			if subtle.ConstantTimeCompare([]byte(tok), []byte(sess.CSRF)) != 1 {
-				http.Error(w, "invalid or missing CSRF token — reload the page and try again", http.StatusForbidden)
+				refuse(w, r, "invalid or missing CSRF token — reload the page and try again", http.StatusForbidden)
 				return
 			}
 		}
 		h(w, r)
 	}
+}
+
+// refuse turns a request away. An htmx request gets the message in the page's
+// flash area: htmx 4 swaps error responses in as well, so plain text would
+// replace the card being edited, along with anything typed into it.
+func refuse(w http.ResponseWriter, r *http.Request, msg string, code int) {
+	if !isHTMX(r) {
+		http.Error(w, msg, code)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("HX-Retarget", "#admin-flash")
+	w.Header().Set("HX-Reswap", "innerHTML")
+	w.WriteHeader(code)
+	fmt.Fprintf(w, `<div class="admin-status admin-status--error admin-flash" role="alert">%s</div>`, html.EscapeString(msg))
 }
 
 // pathID parses the {id} path value as an int64 (0 when absent/invalid).
